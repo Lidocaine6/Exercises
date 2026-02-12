@@ -106,4 +106,9 @@ std::string format(const std::string &source, First first, Args&&... args) {
     return format(copy, args...);
 }
 
+template <typename... Args>
+void printlnFormatted(const std::string &source, Args&&... args) {
+    std::cout << format(source, args...) << std::endl;
+}
+
 #endif
