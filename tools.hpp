@@ -111,4 +111,22 @@ void printlnFormatted(const std::string &source, Args&&... args) {
     std::cout << format(source, args...) << std::endl;
 }
 
+template <typename Tp>
+std::string toBinary(Tp value) {
+    constexpr size_t bytes = sizeof(Tp);
+    char *ptr = reinterpret_cast<char *>(&value);
+    std::string buffer;
+    buffer.reserve(bytes * 9); // 8x bits + 1x space
+    for (size_t current = 0; current < bytes; current++) {
+        char currentByte = *ptr;
+        for (int i = 0; i < 8; i++) { 
+            bool currentBit = (currentByte & (1 << i)) != 0;
+            buffer += currentBit ? '1' : '0';
+        }
+        ptr++;
+        buffer += ' ';
+    }
+    return buffer;
+}
+
 #endif
