@@ -4,7 +4,7 @@
 #include <iostream>
 #include <chrono>
 #include <functional>
-#include <typeinfo>
+#include <sstream>
 
 template <typename First>
 void printn(First first)
@@ -42,6 +42,18 @@ void printContainer(Iterator it, Iterator stop, char sep = ' ', char end = '\n')
         it++;
     }
     std::cout << ']' << end << std::flush;
+}
+
+template <typename Iterator>
+std::string stringifyContainer(Iterator it, Iterator stop, char sep = ' ', char end = '\n') {
+    std::stringstream ss;
+    ss << '[';
+    while (it != stop) {
+        ss << *it << sep;
+        it++;
+    }
+    ss << ']' << end << std::flush;
+    return ss.str();
 }
 
 template <typename Tp>
