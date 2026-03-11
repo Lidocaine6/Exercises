@@ -56,6 +56,18 @@ std::string stringifyContainer(Iterator it, Iterator stop, char sep = ' ', char 
     return ss.str();
 }
 
+template <typename Tp, typename = void>
+struct is_container : std::false_type {};
+
+template <typename Tp> 
+struct is_container<Tp, std::void_t<
+    typename Tp::iterator,
+    typename Tp::value_type,
+    decltype(std::declval<Tp>().begin()),
+    decltype(std::declval<Tp>().end())
+    >
+> : std::true_type {};
+
 template <typename Tp>
 void formatImpl(std::string &source, Tp value) {
     size_t bracketPos = std::string::npos;
@@ -99,8 +111,11 @@ void formatImpl(std::string &source, Tp value) {
     ) {
         source.replace(bracketPos, 2, value);
     }
+    else if constexpr (is_container<Tp>) {
+        source.replace(bracketPos, 2, stringifyContainer(begin(value), end(value)));
+    }
     else {
-        static_assert(false, "Formatting failed. Supported types are: arithmetic, (const) char *, std::string");
+        static_assert(false, "Formatting failed. Supported types are: arithmetic, (const) char *, std::string, containers");
     }
 }
 
